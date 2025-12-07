@@ -1,0 +1,41 @@
+Algorithme CompterPhrase
+
+Variables :
+    caractere : caractère
+    nbCar, nbMot, nbVoy : entier
+    voyelles : chaîne
+
+Début
+
+    nbCar ← 0
+    nbMot ← 1       // le premier mot commence avant le premier espace
+    nbVoy ← 0
+    voyelles ← "aeiouyAEIOUY"
+
+    Écrire("Donner une phrase qui se termine par un point : ")
+
+    Lire(caractere)
+
+    TantQue caractere ≠ '.' Faire
+
+        nbCar ← nbCar + 1
+
+        // test voyelle
+        Si caractere ∈ voyelles Alors
+            nbVoy ← nbVoy + 1
+        FinSi
+
+        // test mot : un espace = un mot de plus
+        Si caractere = ' ' Alors
+            nbMot ← nbMot + 1
+        FinSi
+
+        Lire(caractere)
+
+    FinTantQue
+
+    Écrire("Longueur de la phrase : ", nbCar)
+    Écrire("Nombre de mots : ", nbMot)
+    Écrire("Nombre de voyelles : ", nbVoy)
+
+Fin
